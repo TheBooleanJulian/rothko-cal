@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/assets/hero.png" alt="Rothko Cal: A visual planning toolkit for turning Google Calendar into an intentional, legible system" width="100%"></p>
+
 <div align="center">
 
 # Rothko Cal
@@ -194,15 +196,12 @@ If you want to keep momentum, the best next move would be:
 - Added the Google Calendar backfill script for moving historical events into category calendars
 - Added color-mapping documentation for category vs status distinctions
 
+<!-- tbj:license:start · managed by tbj-brand — edits inside are overwritten -->
 ## License
 
 This project is dual licensed.
 
-- Community Edition — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
-- Commercial License — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+- **Community Edition** — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+<!-- tbj:license:end -->
 
----
-
-<div align="center">
-<sub>Built by <a href="https://github.com/TheBooleanJulian">@TheBooleanJulian</a></sub>
-</div>
