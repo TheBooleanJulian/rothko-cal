@@ -19,9 +19,9 @@
     "FRONTEND_ORIGIN": "https://rothko-cal.thebooleanjulian.dev"
   },
   // Cutover: uncomment once the three secrets are set (both hosts override the Zeabur wildcard; remove to roll back).
-  // "routes": [
-  //   { "pattern": "rothko-cal.thebooleanjulian.dev", "custom_domain": true },
-  //   { "pattern": "rothko-cal-backend.thebooleanjulian.dev", "custom_domain": true }
-  // ],
+  "routes": [
+    { "pattern": "rothko-cal.thebooleanjulian.dev", "custom_domain": true },
+    { "pattern": "rothko-cal-backend.thebooleanjulian.dev", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }
