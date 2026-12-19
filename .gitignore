@@ -5,3 +5,5 @@ backend/.env
 backend/.pytest_cache/
 frontend/.env
 .wrangler/
+# Google Drive / Windows folder metadata, never commit
+desktop.ini
