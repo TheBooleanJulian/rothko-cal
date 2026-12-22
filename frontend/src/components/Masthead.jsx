@@ -1,6 +1,6 @@
 import { MONTH_NAMES, addDays, weekDays, weekNumber } from "../dateUtils";
 
-export default function Masthead({ weekStart, onPrevWeek, onNextWeek, onRefresh, refreshing, user, onLogout }) {
+export default function Masthead({ weekStart, onPrevWeek, onNextWeek, onRefresh, refreshing }) {
   const days = weekDays(weekStart);
   const first = days[0];
   const last = days[6];
@@ -33,14 +33,7 @@ export default function Masthead({ weekStart, onPrevWeek, onNextWeek, onRefresh,
           <div className="weeknum">W{weekNumber(addDays(first, 3))}</div>
         </div>
       </div>
-      <div className="datefmt" style={{ display: "flex", justifyContent: "space-between" }}>
-        <span>{rangeLabel}</span>
-        {user && (
-          <button className="logout-link" onClick={onLogout}>
-            {user.email} · sign out
-          </button>
-        )}
-      </div>
+      <div className="datefmt">{rangeLabel}</div>
     </>
   );
 }

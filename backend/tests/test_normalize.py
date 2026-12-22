@@ -113,3 +113,5 @@ def test_bucket_events_into_weeks_groups_by_week_offset():
     assert weeks[1]["weekStart"] == "2026-07-26"
     assert len(weeks[1]["blocks"]) == 1
     assert weeks[2]["blocks"] == []
+    assert weeks[0]["blocks"][0]["day"] == 0  # Sunday
+    assert weeks[1]["blocks"][0]["day"] == 1  # Monday

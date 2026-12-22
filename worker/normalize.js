@@ -90,9 +90,10 @@ export function bucketEventsIntoWeeks(eventsByCalendar, calendarList, colors, ra
       if (!(event.start || {}).dateTime) continue;
       const start = parseEventDateTime(event.start);
       const end = parseEventDateTime(event.end || {});
-      const offset = Math.floor(dayIndex(start.date, rangeStart) / 7);
+      const days = dayIndex(start.date, rangeStart);
+      const offset = Math.floor(days / 7);
       if (offset < 0 || offset >= weekCount) continue;
-      weeks[offset].blocks.push({ start: decimalHour(start), end: decimalHour(end), color });
+      weeks[offset].blocks.push({ day: days - offset * 7, start: decimalHour(start), end: decimalHour(end), color });
     }
   }
   return weeks;
