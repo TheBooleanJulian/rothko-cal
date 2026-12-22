@@ -6,7 +6,7 @@
 
 **A visual planning toolkit for turning Google Calendar into an intentional, legible system.**
 
-![Version](https://img.shields.io/badge/version-0.4.0-00D4C8)
+![Version](https://img.shields.io/badge/version-0.5.0-00D4C8)
 ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
 ![License](https://img.shields.io/badge/license-AGPLv3%20%2F%20Commercial-00D4C8.svg)
@@ -17,7 +17,7 @@
 
 ## What it does
 
-Rothko Cal is a small personal planning toolkit for making Google Calendar more intentional and visual. It's a login-gated web app with a dark, editorial-style weekly canvas that renders your real Google Calendar events at a glance, backed by a Python API that talks to the Calendar API directly (no local database, no stale sync). It also includes a Python script for migrating historical events into cleaner category calendars, and a color-mapping reference for separating category and status visually. It's built for individuals who want their calendar to feel more legible and structurally durable.
+Rothko Cal is a small personal planning toolkit for making Google Calendar more intentional and visual. It's a web app with a dark, editorial-style weekly canvas that renders your real Google Calendar events at a glance, backed by a Python API that talks to the Calendar API directly (no local database, no stale sync). It also includes a Python script for migrating historical events into cleaner category calendars, and a color-mapping reference for separating category and status visually. It's built for individuals who want their calendar to feel more legible and structurally durable.
 
 The original single-file HTML mockup (`calendar-canvas.html`) is kept in the repo as the design reference the real app was built from — it renders a hardcoded sample week and isn't wired to any data source.
 
@@ -28,13 +28,16 @@ The original single-file HTML mockup (`calendar-canvas.html`) is kept in the rep
 - "The shelf" — a strip of the current week plus the past 4 weeks rendered as tiny thumbnails, aggregated server-side from real events
 - Toggleable calendar legend — click any category other than "Personal" to hide/show its events on the canvas
 - Export the week canvas or the shelf to PNG, JPG, or SVG
-- Google sign-in gate (per-session OAuth, read-only Calendar access)
+- Public landing page, and a full demo at `/demo` with invented events: no sign-in, no backend calls
+- Google sign-in for your own week (per-session OAuth, read-only Calendar access)
 - Google Calendar backfill script for reviewing and moving historical events into category-specific calendars
 - Color-mapping documentation separating calendar-level categories from event-level statuses, sourced live from `colors().get()` rather than hardcoded hex values
 
 ## Screenshots
 
-![Rothko Cal week view](assets/rothko-cal-week-2026-08-02.png)
+![Rothko Cal landing page: headline and demo buttons beside a week of coloured event blocks](assets/landing.jpg)
+
+Live demo: [rothko-cal.thebooleanjulian.dev/demo](https://rothko-cal.thebooleanjulian.dev/demo)
 
 ## Tech Stack
 
@@ -141,6 +144,7 @@ This repository uses a simple major/minor version format:
 - [x] Let the frontend filter/toggle which categories are visible in the week view
 - [x] Export the week canvas / shelf to PNG, JPG, or SVG
 - [x] Shelf trimmed to current week + past 4 weeks (was 13)
+- [x] Public landing page and no-login demo
 
 **Planned / Suggestions**
 
@@ -171,6 +175,13 @@ If you want to keep momentum, the best next move would be:
 3. add an export/import workflow for saved category mappings and review decisions
 
 ## Changelog
+
+### v0.5.0 — Landing page and demo
+- Guests now get a landing page instead of a bare sign-in screen, with an interactive sample week
+- Added `/demo`: the full app on invented events, with no sign-in and no backend calls
+- Guest pages use Julian Unified UI, with dark and light modes; the signed-in app keeps its current look
+- A failed Google sign-in now shows a message, and an unreachable backend no longer leaves the page on "Loading…"
+- Fixed week and shelf exports coming out as a blank image
 
 ### v0.4.0 — Timezone fix, calendar toggles, and export
 - Fixed a date-boundary bug where events could be bucketed into the wrong day column: `toISODate` was converting to UTC before slicing, and the backend was querying Google Calendar with the local week-start date incorrectly stamped as UTC

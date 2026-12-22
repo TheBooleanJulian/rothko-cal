@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import "./styles/canvas.css";
 import { api } from "./api";
 import { addDays, startOfWeek, toISODate } from "./dateUtils";
-import Login from "./components/Login";
+import { demoSource } from "./demoData";
+import Landing from "./components/Landing";
+import PublicPage from "./components/PublicPage";
 import Masthead from "./components/Masthead";
 import WeekCanvas from "./components/WeekCanvas";
 import Legend from "./components/Legend";
@@ -10,8 +12,13 @@ import Shelf from "./components/Shelf";
 import ExportBar from "./components/ExportBar";
 import ExportHeader from "./components/ExportHeader";
 
+const IS_DEMO = window.location.pathname.replace(/\/+$/, "") === "/demo";
+const SIGNED_OUT = { loading: false, authenticated: false, user: null };
+
 export default function App() {
-  const [authState, setAuthState] = useState({ loading: true, authenticated: false, user: null });
+  // The demo never calls the backend: it starts "signed in" to the sample data.
+  const [authState, setAuthState] = useState({ loading: !IS_DEMO, authenticated: IS_DEMO, user: null });
+  const source = IS_DEMO ? demoSource : api;
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
   const [events, setEvents] = useState([]);
   const [eventsError, setEventsError] = useState(null);
@@ -39,13 +46,17 @@ export default function App() {
   );
 
   useEffect(() => {
-    api.me().then((data) => {
-      if (data.unauthenticated || !data.authenticated) {
-        setAuthState({ loading: false, authenticated: false, user: null });
-      } else {
-        setAuthState({ loading: false, authenticated: true, user: data });
-      }
-    });
+    if (IS_DEMO) return;
+    api
+      .me()
+      .then((data) => {
+        if (data.unauthenticated || !data.authenticated) {
+          setAuthState(SIGNED_OUT);
+        } else {
+          setAuthState({ loading: false, authenticated: true, user: data });
+        }
+      })
+      .catch(() => setAuthState(SIGNED_OUT)); // backend unreachable: still show the landing page
   }, []);
 
   useEffect(() => {
@@ -53,12 +64,12 @@ export default function App() {
     let cancelled = false;
     setEventsError(null);
     setRefreshing(true);
-    api
+    source
       .events(toISODate(weekStart))
       .then((data) => {
         if (cancelled) return;
         if (data.unauthenticated) {
-          setAuthState({ loading: false, authenticated: false, user: null });
+          setAuthState(SIGNED_OUT);
         } else {
           setEvents(data.events);
         }
@@ -68,17 +79,17 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [authState.authenticated, weekStart, refreshKey]);
+  }, [authState.authenticated, source, weekStart, refreshKey]);
 
   if (authState.loading) {
     return <div className="state-note">Loading…</div>;
   }
 
   if (!authState.authenticated) {
-    return <Login />;
+    return <Landing hiddenCategories={hiddenCategories} onToggleCategory={toggleCategory} />;
   }
 
-  return (
+  const calendar = (
     <div className="app-shell">
       <Masthead
         weekStart={weekStart}
@@ -87,7 +98,7 @@ export default function App() {
         onNextWeek={() => setWeekStart((d) => addDays(d, 7))}
         onRefresh={() => setRefreshKey((k) => k + 1)}
         refreshing={refreshing}
-        onLogout={() => api.logout().then(() => setAuthState({ loading: false, authenticated: false, user: null }))}
+        onLogout={() => api.logout().then(() => setAuthState(SIGNED_OUT))}
       />
 
       {eventsError && <div className="state-note">Couldn't load events: {eventsError}</div>}
@@ -96,7 +107,7 @@ export default function App() {
       <Legend events={events} hiddenCategories={hiddenCategories} onToggle={toggleCategory} />
       <ExportBar targetRef={weekExportRef} filenameBase={`rothko-cal-week-${toISODate(weekStart)}`} />
 
-      <Shelf currentWeekStart={weekStart} refreshKey={refreshKey} exportRef={shelfExportRef} />
+      <Shelf currentWeekStart={weekStart} refreshKey={refreshKey} exportRef={shelfExportRef} source={source} />
       <ExportBar targetRef={shelfExportRef} filenameBase={`rothko-cal-shelf-${toISODate(weekStart)}`} />
 
       <div ref={weekExportRef} className="export-frame">
@@ -107,5 +118,17 @@ export default function App() {
         </div>
       </div>
     </div>
+  );
+
+  if (!IS_DEMO) return calendar;
+  return (
+    <PublicPage>
+      <main>
+        <p className="notice demo-note">
+          This is a demo with invented events. <a href={api.loginUrl}>Sign in with Google</a> to see your own week.
+        </p>
+        {calendar}
+      </main>
+    </PublicPage>
   );
 }
