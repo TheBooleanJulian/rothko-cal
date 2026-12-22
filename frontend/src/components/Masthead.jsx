@@ -27,7 +27,7 @@ export default function Masthead({ weekStart, onPrevWeek, onNextWeek, onRefresh,
               aria-label="Refresh calendar data"
               className={refreshing ? "refresh-spinning" : ""}
             >
-              &#8635;
+              <span className="refresh-icon">&#8635;</span>
             </button>
           </div>
           <div className="weeknum">W{weekNumber(addDays(first, 3))}</div>
