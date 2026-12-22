@@ -73,7 +73,7 @@ export const demoSource = {
       const weekStart = toISODate(addDays(new Date(`${end}T00:00:00`), -7 * (count - 1 - i)));
       return {
         weekStart,
-        blocks: demoWeek(weekStart).map((e) => ({ day: e.day, start: e.start, end: e.end, color: e.categoryColor })),
+        blocks: demoWeek(weekStart).map((e) => ({ day: e.day, start: e.start, end: e.end, category: e.category, color: e.categoryColor })),
       };
     }),
   }),

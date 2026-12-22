@@ -41,7 +41,7 @@ function ShelfGrid({ weeks, currentWeekStart }) {
   );
 }
 
-export default function Shelf({ currentWeekStart, refreshKey, exportRef, source = api }) {
+export default function Shelf({ currentWeekStart, refreshKey, exportRef, source = api, hiddenCategories, onLoad }) {
   const [weeks, setWeeks] = useState(null);
   const [error, setError] = useState(null);
 
@@ -55,16 +55,22 @@ export default function Shelf({ currentWeekStart, refreshKey, exportRef, source 
           setError("unauthenticated");
         } else {
           setWeeks(data.weeks);
+          onLoad?.(data.weeks);
         }
       })
       .catch((err) => !cancelled && setError(err.message));
     return () => {
       cancelled = true;
     };
-  }, [currentWeekStart, refreshKey, source]);
+  }, [currentWeekStart, refreshKey, source, onLoad]);
 
   if (error) return null;
   if (!weeks) return null;
+
+  const visibleWeeks = weeks.map((week) => ({
+    ...week,
+    blocks: week.blocks.filter((b) => !hiddenCategories?.has(b.category)),
+  }));
 
   return (
     <>
@@ -72,7 +78,7 @@ export default function Shelf({ currentWeekStart, refreshKey, exportRef, source 
         <h2>The shelf</h2>
         <span>{weeks.length} pages / current + past 4 weeks</span>
       </div>
-      <ShelfGrid weeks={weeks} currentWeekStart={currentWeekStart} />
+      <ShelfGrid weeks={visibleWeeks} currentWeekStart={currentWeekStart} />
 
       <div ref={exportRef} className="export-frame">
         <ExportHeader weekStart={currentWeekStart} />
@@ -80,7 +86,7 @@ export default function Shelf({ currentWeekStart, refreshKey, exportRef, source 
           <div className="shelf-heading">
             <h2>The shelf</h2>
           </div>
-          <ShelfGrid weeks={weeks} currentWeekStart={currentWeekStart} />
+          <ShelfGrid weeks={visibleWeeks} currentWeekStart={currentWeekStart} />
         </div>
       </div>
     </>
