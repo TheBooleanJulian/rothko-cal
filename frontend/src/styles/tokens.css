@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Julian Unified UI. Values: tbj-brand tokens/unified.json. theme.js sets data-theme. */
+:root{
+  color-scheme:dark;
+  --bg:#05060d; --surface:#0b0e1a;
+  --line:#262d52; --line-strong:#6370b6;
+  --ink:#e8ecff; --ink-muted:#9ca5d4; --ink-faint:#8089bd;
+  --cyan:#00e5ff; --cyan-ink:#19e6ff; --cyan-tint:rgba(0,229,255,0.10); --on-accent:#02101a;
+  --warning:#ffc233;
+  --glow-cyan:0 0 0 1px rgba(0,229,255,0.55),0 0 18px rgba(0,229,255,0.30);
+  --font-display:"Chakra Petch","Rajdhani",system-ui,sans-serif;
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f5ff; --surface:#ffffff;
+  --line:#cdd4f0; --line-strong:#6c76a8;
+  --ink:#0b1030; --ink-muted:#414a78; --ink-faint:#5a6391;
+  --cyan:#00c8e8; --cyan-ink:#00657d; --cyan-tint:rgba(0,101,125,0.08);
+  --warning:#7f5400;
+  --glow-cyan:0 0 0 1px rgba(0,101,125,0.60),0 4px 14px rgba(0,200,232,0.28);
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.6;
+}

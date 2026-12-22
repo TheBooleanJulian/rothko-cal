@@ -2,8 +2,8 @@ import { useState } from "react";
 import { api } from "../api";
 import { demoSource, demoWeek } from "../demoData";
 import { startOfWeek, toISODate } from "../dateUtils";
+import AppFrame from "./AppFrame";
 import Legend from "./Legend";
-import PublicPage from "./PublicPage";
 import Shelf from "./Shelf";
 import WeekCanvas from "./WeekCanvas";
 
@@ -13,7 +13,7 @@ export default function Landing({ hiddenCategories, onToggleCategory }) {
   const signInFailed = new URLSearchParams(window.location.search).has("auth_error");
 
   return (
-    <PublicPage>
+    <AppFrame>
       <main>
         <div className="hero">
           <div className="hero-text">
@@ -66,6 +66,6 @@ export default function Landing({ hiddenCategories, onToggleCategory }) {
 
         <Shelf currentWeekStart={weekStart} refreshKey={0} source={demoSource} />
       </main>
-    </PublicPage>
+    </AppFrame>
   );
 }

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { toISODate, weekNumber, addDays } from "../dateUtils";
+import { laneEvents } from "../lanes";
 import ExportHeader from "./ExportHeader";
 
 const DAY_HOURS = 24;
-const LANES = 3;
+const DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 function ShelfGrid({ weeks, currentWeekStart }) {
   return (
@@ -14,18 +15,22 @@ function ShelfGrid({ weeks, currentWeekStart }) {
         return (
           <div className="page-item" key={week.weekStart}>
             <div className={`page${isCurrent ? " current" : ""}`}>
-              {week.blocks.map((b, bi) => (
-                <div
-                  key={bi}
-                  className="p-block"
-                  style={{
-                    top: `${(b.start / DAY_HOURS) * 100}%`,
-                    height: `${Math.max(((b.end - b.start) / DAY_HOURS) * 100, 2)}%`,
-                    left: `${(bi % LANES) * (100 / LANES)}%`,
-                    width: `${100 / LANES - 3}%`,
-                    background: b.color,
-                  }}
-                />
+              {DAYS.map((day) => (
+                <div className="page-day" key={day}>
+                  {laneEvents(week.blocks.filter((b) => b.day === day)).map((b, bi) => (
+                    <div
+                      key={bi}
+                      className="p-block"
+                      style={{
+                        top: `${(b.start / DAY_HOURS) * 100}%`,
+                        height: `${Math.max(((b.end - b.start) / DAY_HOURS) * 100, 2)}%`,
+                        left: `${(b.lane * 100) / b.lanes}%`,
+                        width: `${100 / b.lanes}%`,
+                        background: b.color,
+                      }}
+                    />
+                  ))}
+                </div>
               ))}
             </div>
             <div className="page-num">W{weekNumber(addDays(new Date(week.weekStart), 3))}</div>

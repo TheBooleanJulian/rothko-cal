@@ -4,7 +4,7 @@ import { api } from "./api";
 import { addDays, startOfWeek, toISODate } from "./dateUtils";
 import { demoSource } from "./demoData";
 import Landing from "./components/Landing";
-import PublicPage from "./components/PublicPage";
+import AppFrame from "./components/AppFrame";
 import Masthead from "./components/Masthead";
 import WeekCanvas from "./components/WeekCanvas";
 import Legend from "./components/Legend";
@@ -89,46 +89,43 @@ export default function App() {
     return <Landing hiddenCategories={hiddenCategories} onToggleCategory={toggleCategory} />;
   }
 
-  const calendar = (
-    <div className="app-shell">
-      <Masthead
-        weekStart={weekStart}
-        user={authState.user}
-        onPrevWeek={() => setWeekStart((d) => addDays(d, -7))}
-        onNextWeek={() => setWeekStart((d) => addDays(d, 7))}
-        onRefresh={() => setRefreshKey((k) => k + 1)}
-        refreshing={refreshing}
-        onLogout={() => api.logout().then(() => setAuthState(SIGNED_OUT))}
-      />
+  const logout = () => api.logout().then(() => setAuthState(SIGNED_OUT));
 
-      {eventsError && <div className="state-note">Couldn't load events: {eventsError}</div>}
-
-      <WeekCanvas weekStart={weekStart} events={visibleEvents} />
-      <Legend events={events} hiddenCategories={hiddenCategories} onToggle={toggleCategory} />
-      <ExportBar targetRef={weekExportRef} filenameBase={`rothko-cal-week-${toISODate(weekStart)}`} />
-
-      <Shelf currentWeekStart={weekStart} refreshKey={refreshKey} exportRef={shelfExportRef} source={source} />
-      <ExportBar targetRef={shelfExportRef} filenameBase={`rothko-cal-shelf-${toISODate(weekStart)}`} />
-
-      <div ref={weekExportRef} className="export-frame">
-        <ExportHeader weekStart={weekStart} />
-        <div className="export-body">
-          <WeekCanvas weekStart={weekStart} events={visibleEvents} />
-          <Legend events={events} hiddenCategories={hiddenCategories} />
-        </div>
-      </div>
-    </div>
-  );
-
-  if (!IS_DEMO) return calendar;
   return (
-    <PublicPage>
+    <AppFrame user={authState.user} onLogout={logout}>
       <main>
-        <p className="notice demo-note">
-          This is a demo with invented events. <a href={api.loginUrl}>Sign in with Google</a> to see your own week.
-        </p>
-        {calendar}
+        {IS_DEMO && (
+          <p className="notice demo-note">
+            This is a demo with invented events. <a href={api.loginUrl}>Sign in with Google</a> to see your own week.
+          </p>
+        )}
+        <div className="app-shell">
+          <Masthead
+            weekStart={weekStart}
+            onPrevWeek={() => setWeekStart((d) => addDays(d, -7))}
+            onNextWeek={() => setWeekStart((d) => addDays(d, 7))}
+            onRefresh={() => setRefreshKey((k) => k + 1)}
+            refreshing={refreshing}
+          />
+
+          {eventsError && <div className="state-note">Couldn't load events: {eventsError}</div>}
+
+          <WeekCanvas weekStart={weekStart} events={visibleEvents} />
+          <Legend events={events} hiddenCategories={hiddenCategories} onToggle={toggleCategory} />
+          <ExportBar targetRef={weekExportRef} filenameBase={`rothko-cal-week-${toISODate(weekStart)}`} />
+
+          <Shelf currentWeekStart={weekStart} refreshKey={refreshKey} exportRef={shelfExportRef} source={source} />
+          <ExportBar targetRef={shelfExportRef} filenameBase={`rothko-cal-shelf-${toISODate(weekStart)}`} />
+
+          <div ref={weekExportRef} className="export-frame">
+            <ExportHeader weekStart={weekStart} />
+            <div className="export-body">
+              <WeekCanvas weekStart={weekStart} events={visibleEvents} />
+              <Legend events={events} hiddenCategories={hiddenCategories} />
+            </div>
+          </div>
+        </div>
       </main>
-    </PublicPage>
+    </AppFrame>
   );
 }
