@@ -1,18 +1,10 @@
 import { useRef, useState } from "react";
 import { DAY_NAMES, fmtHour, weekDays } from "../dateUtils";
+import { laneEvents } from "../lanes";
 
 const HOURS_START = 7;
 const HOURS_END = 23;
 const TRACK_H = 820;
-
-function laneEvents(dayEvents) {
-  // simple overlap-lane assignment: events overlapping in time get split into 2 lanes
-  return dayEvents.map((ev, i) => {
-    const overlaps = dayEvents.some((other, j) => j !== i && other.start < ev.end && ev.start < other.end);
-    const lane = overlaps && dayEvents.findIndex((o) => o === ev) % 2 === 1 ? 1 : 0;
-    return { ...ev, lane, lanes: overlaps ? 2 : 1 };
-  });
-}
 
 export default function WeekCanvas({ weekStart, events }) {
   const [tooltip, setTooltip] = useState(null);

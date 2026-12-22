@@ -67,6 +67,8 @@ test('bucketEventsIntoWeeks groups by week offset', () => {
   assert.equal(weeks[1].weekStart, '2026-07-26');
   assert.equal(weeks[1].blocks.length, 1);
   assert.deepEqual(weeks[2].blocks, []);
+  assert.equal(weeks[0].blocks[0].day, 0); // Sunday
+  assert.equal(weeks[1].blocks[0].day, 1); // Monday
 });
 
 test('zonedMidnight gives the UTC instant of local midnight, across DST', () => {
