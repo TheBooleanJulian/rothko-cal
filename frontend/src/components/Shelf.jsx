@@ -36,13 +36,13 @@ function ShelfGrid({ weeks, currentWeekStart }) {
   );
 }
 
-export default function Shelf({ currentWeekStart, refreshKey, exportRef }) {
+export default function Shelf({ currentWeekStart, refreshKey, exportRef, source = api }) {
   const [weeks, setWeeks] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
-    api
+    source
       .weeksSummary(toISODate(currentWeekStart), 5)
       .then((data) => {
         if (cancelled) return;
@@ -56,7 +56,7 @@ export default function Shelf({ currentWeekStart, refreshKey, exportRef }) {
     return () => {
       cancelled = true;
     };
-  }, [currentWeekStart, refreshKey]);
+  }, [currentWeekStart, refreshKey, source]);
 
   if (error) return null;
   if (!weeks) return null;
