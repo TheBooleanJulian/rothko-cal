@@ -60,13 +60,14 @@ test('bucketEventsIntoWeeks groups by week offset', () => {
       { start: { dateTime: '2026-07-19T11:00:00+08:00' }, end: { dateTime: '2026-07-19T19:00:00+08:00' } },
       { start: { dateTime: '2026-07-27T09:00:00+08:00' }, end: { dateTime: '2026-07-27T10:00:00+08:00' } }
     ]
-  }, CALENDAR_LIST, COLORS, WEEK_START, 3);
+  }, CALENDAR_LIST, CATEGORY_CONFIG, COLORS, WEEK_START, 3);
   assert.equal(weeks.length, 3);
   assert.equal(weeks[0].weekStart, '2026-07-19');
   assert.equal(weeks[0].blocks.length, 1);
   assert.equal(weeks[1].weekStart, '2026-07-26');
   assert.equal(weeks[1].blocks.length, 1);
   assert.deepEqual(weeks[2].blocks, []);
+  assert.equal(weeks[0].blocks[0].category, 'market'); // same label as the week view, so toggles match
   assert.equal(weeks[0].blocks[0].day, 0); // Sunday
   assert.equal(weeks[1].blocks[0].day, 1); // Monday
 });

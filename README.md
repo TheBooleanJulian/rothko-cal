@@ -6,7 +6,7 @@
 
 **A visual planning toolkit for turning Google Calendar into an intentional, legible system.**
 
-![Version](https://img.shields.io/badge/version-0.6.0-00D4C8)
+![Version](https://img.shields.io/badge/version-0.6.1-00D4C8)
 ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
 ![License](https://img.shields.io/badge/license-AGPLv3%20%2F%20Commercial-00D4C8.svg)
@@ -177,6 +177,11 @@ If you want to keep momentum, the best next move would be:
 3. add an export/import workflow for saved category mappings and review decisions
 
 ## Changelog
+
+### v0.6.1 — Sticky header, toggles reach the shelf
+- The header bar stays visible while scrolling
+- Hiding or showing a calendar now updates the shelf and its exports too; `/api/weeks-summary` blocks include `category`
+- The legend also lists calendars that only appear in the shelf's past weeks
 
 ### v0.6.0 — Unified UI and a seven-day shelf
 - The signed-in app now uses Julian Unified UI, with the same header, footer and dark/light modes as the guest pages
