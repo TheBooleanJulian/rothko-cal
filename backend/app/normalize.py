@@ -110,7 +110,7 @@ def build_week_events(events_by_calendar: dict, calendar_list: list, category_co
 def bucket_events_into_weeks(events_by_calendar: dict, calendar_list: list, category_config: dict,
                               colors: dict, range_start: date, week_count: int) -> list:
     """Buckets a wide date-range query into `week_count` weeks starting at range_start.
-    Returns a list of {weekStart, blocks: [{day, start, end, color}]} — lightweight, for the shelf view.
+    Returns a list of {weekStart, blocks: [{day, start, end, category, color}]} — lightweight, for the shelf view.
     """
     calendar_entries = {c["id"]: c for c in calendar_list}
     calendar_colors = colors.get("calendar", {})
@@ -122,6 +122,7 @@ def bucket_events_into_weeks(events_by_calendar: dict, calendar_list: list, cate
 
     for calendar_id, events in events_by_calendar.items():
         entry = calendar_entries.get(calendar_id, {})
+        category = resolve_category(calendar_id, entry, category_config)["label"]
         category_color = resolve_category_color(calendar_id, calendar_colors, entry)
         for event in events:
             start_val = event.get("start", {})
@@ -136,6 +137,7 @@ def bucket_events_into_weeks(events_by_calendar: dict, calendar_list: list, cate
                 "day": day,
                 "start": decimal_hour(start_dt),
                 "end": decimal_hour(end_dt),
+                "category": category,
                 "color": category_color,
             })
 

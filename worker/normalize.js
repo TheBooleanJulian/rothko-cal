@@ -80,12 +80,14 @@ export function buildWeekEvents(eventsByCalendar, calendarList, categoryConfig, 
 }
 
 // Buckets a wide date-range query into weekCount weeks starting at rangeStart → [{weekStart, blocks}].
-export function bucketEventsIntoWeeks(eventsByCalendar, calendarList, colors, rangeStart, weekCount) {
+export function bucketEventsIntoWeeks(eventsByCalendar, calendarList, categoryConfig, colors, rangeStart, weekCount) {
   const entries = Object.fromEntries(calendarList.map((c) => [c.id, c]));
   const calendarColors = colors.calendar || {};
   const weeks = Array.from({ length: weekCount }, (_, i) => ({ weekStart: addDays(rangeStart, 7 * i), blocks: [] }));
   for (const [calendarId, events] of Object.entries(eventsByCalendar)) {
-    const color = resolveCategoryColor(calendarColors, entries[calendarId] || {});
+    const entry = entries[calendarId] || {};
+    const category = resolveCategory(calendarId, entry, categoryConfig).label;
+    const color = resolveCategoryColor(calendarColors, entry);
     for (const event of events) {
       if (!(event.start || {}).dateTime) continue;
       const start = parseEventDateTime(event.start);
@@ -93,7 +95,7 @@ export function bucketEventsIntoWeeks(eventsByCalendar, calendarList, colors, ra
       const days = dayIndex(start.date, rangeStart);
       const offset = Math.floor(days / 7);
       if (offset < 0 || offset >= weekCount) continue;
-      weeks[offset].blocks.push({ day: days - offset * 7, start: decimalHour(start), end: decimalHour(end), color });
+      weeks[offset].blocks.push({ day: days - offset * 7, start: decimalHour(start), end: decimalHour(end), category, color });
     }
   }
   return weeks;

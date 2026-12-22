@@ -21,6 +21,7 @@ export default function App() {
   const source = IS_DEMO ? demoSource : api;
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()));
   const [events, setEvents] = useState([]);
+  const [shelfWeeks, setShelfWeeks] = useState([]);
   const [eventsError, setEventsError] = useState(null);
   const [hiddenCategories, setHiddenCategories] = useState(() => new Set());
   const [refreshKey, setRefreshKey] = useState(0);
@@ -41,9 +42,14 @@ export default function App() {
     });
   };
 
-  const visibleEvents = events.filter(
-    (ev) => ev.category === "Personal" || !hiddenCategories.has(ev.category)
-  );
+  // "Personal" can never get into hiddenCategories (see toggleCategory).
+  const visibleEvents = events.filter((ev) => !hiddenCategories.has(ev.category));
+
+  // The toggles also control the shelf, so list calendars that only appear in its past weeks.
+  const legendEvents = [
+    ...events,
+    ...shelfWeeks.flatMap((w) => w.blocks.map((b) => ({ category: b.category, categoryColor: b.color }))),
+  ];
 
   useEffect(() => {
     if (IS_DEMO) return;
@@ -111,10 +117,17 @@ export default function App() {
           {eventsError && <div className="state-note">Couldn't load events: {eventsError}</div>}
 
           <WeekCanvas weekStart={weekStart} events={visibleEvents} />
-          <Legend events={events} hiddenCategories={hiddenCategories} onToggle={toggleCategory} />
+          <Legend events={legendEvents} hiddenCategories={hiddenCategories} onToggle={toggleCategory} />
           <ExportBar targetRef={weekExportRef} filenameBase={`rothko-cal-week-${toISODate(weekStart)}`} />
 
-          <Shelf currentWeekStart={weekStart} refreshKey={refreshKey} exportRef={shelfExportRef} source={source} />
+          <Shelf
+            currentWeekStart={weekStart}
+            refreshKey={refreshKey}
+            exportRef={shelfExportRef}
+            source={source}
+            hiddenCategories={hiddenCategories}
+            onLoad={setShelfWeeks}
+          />
           <ExportBar targetRef={shelfExportRef} filenameBase={`rothko-cal-shelf-${toISODate(weekStart)}`} />
 
           <div ref={weekExportRef} className="export-frame">

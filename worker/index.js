@@ -202,7 +202,7 @@ async function api(path, params, token) {
     const rangeStart = addDays(end, -7 * (count - 1));
     const [calendars, colors] = await Promise.all([listCalendars(token), getColors(token)]);
     const byCal = await eventsForCalendars(token, calendars.map((c) => c.id), zonedMidnight(rangeStart, tz), zonedMidnight(addDays(end, 7), tz));
-    return { weeks: bucketEventsIntoWeeks(byCal, calendars, colors, rangeStart, count) };
+    return { weeks: bucketEventsIntoWeeks(byCal, calendars, categoryConfig, colors, rangeStart, count) };
   }
   throw new HttpError(404, 'Not Found');
 }

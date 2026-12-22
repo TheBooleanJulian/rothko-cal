@@ -64,7 +64,7 @@ export default function Landing({ hiddenCategories, onToggleCategory }) {
           </div>
         </section>
 
-        <Shelf currentWeekStart={weekStart} refreshKey={0} source={demoSource} />
+        <Shelf currentWeekStart={weekStart} refreshKey={0} source={demoSource} hiddenCategories={hiddenCategories} />
       </main>
     </AppFrame>
   );
