@@ -57,7 +57,7 @@ test('buildWeekEvents skips all-day events and falls back for unconfigured calen
 test('bucketEventsIntoWeeks groups by week offset', () => {
   const weeks = bucketEventsIntoWeeks({
     'cal-market': [
-      { start: { dateTime: '2026-07-19T11:00:00+08:00' }, end: { dateTime: '2026-07-19T19:00:00+08:00' } },
+      { start: { dateTime: '2026-07-19T11:00:00+08:00' }, end: { dateTime: '2026-07-19T19:00:00+08:00' }, colorId: '11' },
       { start: { dateTime: '2026-07-27T09:00:00+08:00' }, end: { dateTime: '2026-07-27T10:00:00+08:00' } }
     ]
   }, CALENDAR_LIST, CATEGORY_CONFIG, COLORS, WEEK_START, 3);
@@ -68,6 +68,9 @@ test('bucketEventsIntoWeeks groups by week offset', () => {
   assert.equal(weeks[1].blocks.length, 1);
   assert.deepEqual(weeks[2].blocks, []);
   assert.equal(weeks[0].blocks[0].category, 'market'); // same label as the week view, so toggles match
+  assert.equal(weeks[0].blocks[0].color, '#2f6f6b');
+  assert.equal(weeks[0].blocks[0].statusColor, '#dc2127'); // the event's own colour
+  assert.equal(weeks[1].blocks[0].statusColor, null);
   assert.equal(weeks[0].blocks[0].day, 0); // Sunday
   assert.equal(weeks[1].blocks[0].day, 1); // Monday
 });

@@ -26,7 +26,7 @@ function ShelfGrid({ weeks, currentWeekStart }) {
                         height: `${Math.max(((b.end - b.start) / DAY_HOURS) * 100, 2)}%`,
                         left: `${(b.lane * 100) / b.lanes}%`,
                         width: `${100 / b.lanes}%`,
-                        background: b.color,
+                        background: b.statusColor || b.color,
                       }}
                     />
                   ))}
