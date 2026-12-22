@@ -69,7 +69,6 @@ export default function App() {
     if (!authState.authenticated) return;
     let cancelled = false;
     setEventsError(null);
-    setRefreshing(true);
     source
       .events(toISODate(weekStart))
       .then((data) => {
@@ -95,6 +94,11 @@ export default function App() {
     return <Landing hiddenCategories={hiddenCategories} onToggleCategory={toggleCategory} />;
   }
 
+  const refresh = () => {
+    setRefreshing(true); // cleared when the events request settles; week changes don't set it
+    setRefreshKey((k) => k + 1);
+  };
+
   const logout = () => api.logout().then(() => setAuthState(SIGNED_OUT));
 
   return (
@@ -110,7 +114,7 @@ export default function App() {
             weekStart={weekStart}
             onPrevWeek={() => setWeekStart((d) => addDays(d, -7))}
             onNextWeek={() => setWeekStart((d) => addDays(d, 7))}
-            onRefresh={() => setRefreshKey((k) => k + 1)}
+            onRefresh={refresh}
             refreshing={refreshing}
           />
 
