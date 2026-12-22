@@ -48,7 +48,8 @@
 .week-nav button:hover:not(:disabled){border-color:var(--cyan-ink); color:var(--cyan-ink); background:var(--cyan-tint);}
 .week-nav button:disabled{border-color:var(--line); color:var(--ink-faint); cursor:default;}
 .week-nav button.refresh-spinning{color:var(--cyan-ink); border-color:var(--cyan-ink);}
-.week-nav button.refresh-spinning{animation:spin .8s linear infinite;}
+.refresh-icon{display:inline-block; line-height:1;}
+.refresh-spinning .refresh-icon{animation:spin .8s linear infinite;}
 @keyframes spin{
   from{transform:rotate(0deg);}
   to{transform:rotate(360deg);}
