@@ -83,6 +83,7 @@ export function buildWeekEvents(eventsByCalendar, calendarList, categoryConfig, 
 export function bucketEventsIntoWeeks(eventsByCalendar, calendarList, categoryConfig, colors, rangeStart, weekCount) {
   const entries = Object.fromEntries(calendarList.map((c) => [c.id, c]));
   const calendarColors = colors.calendar || {};
+  const eventColors = colors.event || {};
   const weeks = Array.from({ length: weekCount }, (_, i) => ({ weekStart: addDays(rangeStart, 7 * i), blocks: [] }));
   for (const [calendarId, events] of Object.entries(eventsByCalendar)) {
     const entry = entries[calendarId] || {};
@@ -95,7 +96,7 @@ export function bucketEventsIntoWeeks(eventsByCalendar, calendarList, categoryCo
       const days = dayIndex(start.date, rangeStart);
       const offset = Math.floor(days / 7);
       if (offset < 0 || offset >= weekCount) continue;
-      weeks[offset].blocks.push({ day: days - offset * 7, start: decimalHour(start), end: decimalHour(end), category, color });
+      weeks[offset].blocks.push({ day: days - offset * 7, start: decimalHour(start), end: decimalHour(end), category, color, statusColor: resolveStatusColor(event, eventColors) });
     }
   }
   return weeks;

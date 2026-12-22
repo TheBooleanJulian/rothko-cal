@@ -101,7 +101,7 @@ def test_build_week_events_skips_all_day_and_falls_back_unconfigured_calendars()
 def test_bucket_events_into_weeks_groups_by_week_offset():
     events_by_calendar = {
         "cal-market": [
-            {"start": {"dateTime": "2026-07-19T11:00:00+08:00"}, "end": {"dateTime": "2026-07-19T19:00:00+08:00"}},
+            {"start": {"dateTime": "2026-07-19T11:00:00+08:00"}, "end": {"dateTime": "2026-07-19T19:00:00+08:00"}, "colorId": "11"},
             {"start": {"dateTime": "2026-07-27T09:00:00+08:00"}, "end": {"dateTime": "2026-07-27T10:00:00+08:00"}},
         ],
     }
@@ -114,5 +114,8 @@ def test_bucket_events_into_weeks_groups_by_week_offset():
     assert len(weeks[1]["blocks"]) == 1
     assert weeks[2]["blocks"] == []
     assert weeks[0]["blocks"][0]["category"] == "market"
+    assert weeks[0]["blocks"][0]["color"] == "#2f6f6b"
+    assert weeks[0]["blocks"][0]["statusColor"] == "#dc2127"  # the event's own colour
+    assert weeks[1]["blocks"][0]["statusColor"] is None
     assert weeks[0]["blocks"][0]["day"] == 0  # Sunday
     assert weeks[1]["blocks"][0]["day"] == 1  # Monday

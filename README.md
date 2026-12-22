@@ -6,7 +6,7 @@
 
 **A visual planning toolkit for turning Google Calendar into an intentional, legible system.**
 
-![Version](https://img.shields.io/badge/version-0.6.2-00D4C8)
+![Version](https://img.shields.io/badge/version-0.6.3-00D4C8)
 ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
 ![License](https://img.shields.io/badge/license-AGPLv3%20%2F%20Commercial-00D4C8.svg)
@@ -177,6 +177,9 @@ If you want to keep momentum, the best next move would be:
 3. add an export/import workflow for saved category mappings and review decisions
 
 ## Changelog
+
+### v0.6.3 — Event colours on the shelf
+- Events with their own Google Calendar colour now show it on the shelf too, matching the week view
 
 ### v0.6.2 — Refresh button animation
 - Only the refresh icon spins, not the button's border, and only for a refresh; changing weeks no longer triggers it
