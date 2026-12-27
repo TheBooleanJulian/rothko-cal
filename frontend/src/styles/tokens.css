@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* Julian Unified UI. Values: tbj-brand tokens/unified.json. theme.js sets data-theme. */
+/* Julian Unified UI. Values: thebooleanjulian-brand tokens/unified.json. theme.js sets data-theme. */
 :root{
   color-scheme:dark;
   --bg:#05060d; --surface:#0b0e1a;
