@@ -9,7 +9,11 @@
 ![Version](https://img.shields.io/badge/version-0.6.3-00D4C8)
 ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
 ![React](https://img.shields.io/badge/-React-61DAFB?logo=react&logoColor=black)
-![License](https://img.shields.io/badge/license-AGPLv3%20%2F%20Commercial-00D4C8.svg)
+
+<!-- tbj:badges:start · managed by thebooleanjulian-brand — edits inside are overwritten -->
+[![License](https://img.shields.io/badge/license-AGPLv3%20%2F%20Commercial-00E5FF)](LICENSE)
+[![thebooleanjulian.dev](https://img.shields.io/badge/by-thebooleanjulian.dev-05060D)](https://thebooleanjulian.dev)
+<!-- tbj:badges:end -->
 
 </div>
 
@@ -234,8 +238,10 @@ This project is dual licensed.
 - **Commercial License** — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 <!-- tbj:license:end -->
 
+<!-- tbj:footer:start · managed by thebooleanjulian-brand — edits inside are overwritten -->
 ---
 
 <div align="center">
-<sub>Built by <a href="https://github.com/TheBooleanJulian">@TheBooleanJulian</a></sub>
+<sub>Built by <a href="https://github.com/TheBooleanJulian">@TheBooleanJulian</a> · <a href="https://thebooleanjulian.dev">thebooleanjulian.dev</a></sub>
 </div>
+<!-- tbj:footer:end -->
